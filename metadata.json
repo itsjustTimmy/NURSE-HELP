@@ -1,0 +1,6 @@
+{
+  "name": "nursehelp for ayomi",
+  "description": "A cute, romantic, and highly encouraging AI-powered medical study companion for Ayomi to master her pre-council examinations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

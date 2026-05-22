@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NURSE STUDY GUIDE FOR AYOMIDE</title>
+    <!-- Web3 & MetaMask Redefinition Shield -->
+    <script>
+      (function() {
+        // Safe wrapper for Object.defineProperty to bypass Brave/MetaMask clashes in sandboxed iframes
+        const originalDefineProperty = Object.defineProperty;
+        Object.defineProperty = function(obj, prop, descriptor) {
+          if (obj === window && prop === 'ethereum') {
+            try {
+              return originalDefineProperty.apply(this, arguments);
+            } catch (e) {
+              return window;
+            }
+          }
+          return originalDefineProperty.apply(this, arguments);
+        };
+
+        const originalDefineProperties = Object.defineProperties;
+        Object.defineProperties = function(obj, props) {
+          if (obj === window && props && 'ethereum' in props) {
+            try {
+              return originalDefineProperties.apply(this, arguments);
+            } catch (e) {
+              try {
+                const keys = Object.keys(props);
+                for (const key of keys) {
+                  if (key === 'ethereum') {
+                    try {
+                      originalDefineProperty(window, 'ethereum', props[key]);
+                    } catch (err) {}
+                  } else {
+                    originalDefineProperty(window, key, props[key]);
+                  }
+                }
+                return window;
+              } catch (innerErr) {
+                return window;
+              }
+            }
+          }
+          return originalDefineProperties.apply(this, arguments);
+        };
+
+        // Suppress and intercept console statements originating from MetaMask / ethereum injecting wrappers
+        const originalConsoleError = console.error;
+        console.error = function(...args) {
+          const str = args.map(arg => {
+            try {
+              return arg && arg.stack ? arg.stack : String(arg);
+            } catch (e) {
+              return '';
+            }
+          }).join(' ');
+
+          if (
+            str.includes('MetaMask') ||
+            str.includes('ethereum') ||
+            str.includes('redefining provider') ||
+            str.includes('Failed to connect to MetaMask') ||
+            str.includes('metamask')
+          ) {
+            return; // completely silent suppression
+          }
+          return originalConsoleError.apply(console, args);
+        };
+
+        const originalConsoleWarn = console.warn;
+        console.warn = function(...args) {
+          const str = args.map(arg => {
+            try {
+              return arg && arg.stack ? arg.stack : String(arg);
+            } catch (e) {
+              return '';
+            }
+          }).join(' ');
+
+          if (
+            str.includes('MetaMask') ||
+            str.includes('ethereum') ||
+            str.includes('redefining provider') ||
+            str.includes('Failed to connect to MetaMask') ||
+            str.includes('metamask')
+          ) {
+            return; // completely silent suppression
+          }
+          return originalConsoleWarn.apply(console, args);
+        };
+
+        // Intercept and suppress MetaMask script connection errors in sandboxed contexts
+        window.addEventListener('unhandledrejection', function(event) {
+          if (event && event.reason) {
+            const msg = event.reason.message || String(event.reason);
+            const stack = event.reason.stack || '';
+            if (
+              msg.includes('MetaMask') ||
+              msg.includes('ethereum') ||
+              msg.includes('redefining provider') ||
+              msg.includes('Failed to connect to MetaMask') ||
+              stack.includes('metamask') ||
+              stack.includes('extension')
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          }
+        }, true);
+
+        window.addEventListener('error', function(event) {
+          if (event) {
+            const msg = event.message || '';
+            const filename = event.filename || '';
+            if (
+              msg.includes('MetaMask') ||
+              msg.includes('ethereum') ||
+              msg.includes('redefining provider') ||
+              msg.includes('Failed to connect to MetaMask') ||
+              filename.includes('metamask') ||
+              filename.includes('extension')
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

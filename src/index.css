@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@theme {
+  --font-sans: "Outfit", "Inter", "system-ui", sans-serif;
+  --font-display: "Playfair Display", "serif";
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* High contrast gray and slate variables to prevent hidden text on black */
+  --color-slate-50: #ffffff;
+  --color-slate-100: #f2f2f2;
+  --color-slate-200: #dfdfdf;
+  --color-slate-300: #cccccc;
+  --color-slate-400: #9e9e9e;
+  --color-slate-500: #8a8a8a;
+  --color-slate-600: #737373;
+  --color-slate-700: #e5e5e5;
+  --color-slate-800: #ffffff;
+  --color-slate-900: #ffffff;
+
+  --color-gray-50: #ffffff;
+  --color-gray-100: #efefef;
+  --color-gray-200: #dddddd;
+  --color-gray-300: #b5b5b5;
+  --color-gray-400: #8c8c8c;
+  --color-gray-500: #707070;
+  --color-gray-600: #555555;
+  --color-gray-700: #dfdfdf;
+  --color-gray-800: #ffffff;
+  --color-gray-900: #ffffff;
+
+  /* Redefining components colors with Elegant Dark and gold */
+  --color-pink-primary: #C5A059;       /* Aureus Gold */
+  --color-pink-heavy: #D4B26F;         /* Rich Brass/Light Gold */
+  --color-pink-soft: #222222;          /* Fine black line separator */
+  --color-pink-light: #141414;         /* Rich charcoal onyx interior */
+  --color-lavender-accent: #111111;    /* Symmetrical deep grey */
+  --color-lavender-deep: #C5A059;      /* Gold highlights */
+  --color-cream-base: #111111;         /* Card Onyx base */
+  --color-cream-dark: #090909;         /* Black void background */
+
+  --animate-float-heart: floatUp 8s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  background-color: #090909;
+  color: #E5E5E5;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-color: #090909;
+}
+
+/* Glassmorphic elements with lovely gold-dark metallic parameters */
+.glass-panel {
+  background: rgba(17, 17, 17, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 160, 89, 0.15);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.glass-panel-heavy {
+  background: rgba(12, 12, 12, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(197, 160, 89, 0.25);
+  box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.85);
+}
+
+/* Base custom styles for flashcard 3D perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.card-flip-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Sparkles physics container */
+.sparkle-container {
+  pointer-events: none;
+}
+
+/* Glowing text effects */
+.glow-text-pink {
+  text-shadow: 0 0 10px rgba(255, 107, 139, 0.3);
+}
+
+/* Custom scrollbars for a clean iOS scroll feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 107, 139, 0.05);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 139, 0.2);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 139, 0.35);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
